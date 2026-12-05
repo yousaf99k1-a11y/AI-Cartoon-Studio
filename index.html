@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cartoon Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:linear-gradient(135deg,#682cff,#ed3cba)}
+.container{max-width:650px;margin:auto;padding:16px}
+.card{background:#202943;padding:18px;border-radius:15px;margin-bottom:17px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#111a30;color:white;border:1px solid #536080;border-radius:9px;font-size:16px}
+textarea{min-height:150px}
+button{width:100%;padding:15px;margin-top:12px;border:0;border-radius:10px;background:linear-gradient(90deg,#713bff,#e33bb9);color:white;font-size:17px;font-weight:bold}
+.scene{background:#111a30;padding:13px;margin-top:12px;border-radius:10px;line-height:1.8}
+.small{color:#b7c4df;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 AI Cartoon Studio</h1>
+<p>اپنی اردو کہانی سے کارٹون بنائیں</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>✨ نئی کارٹون ویڈیو</h2>
+<label>ویڈیو کا نام</label>
+<input id="videoTitle" placeholder="مثلاً گولڈن شیرو">
+<label>اپنی کہانی لکھیں</label>
+<textarea id="story" placeholder="یہاں اردو کہانی لکھیں..."></textarea>
+<label>کارٹون اسٹائل</label>
+<select id="style">
+<option>3D Cartoon</option>
+<option>Anime Cartoon</option>
+<option>Kids Cartoon</option>
+<option>Funny Cartoon</option>
+</select>
+<label>ویڈیو فارمیٹ</label>
+<select id="format">
+<option>9:16 TikTok / Shorts</option>
+<option>16:9 YouTube</option>
+</select>
+<button onclick="makeScenes()">🎨 کارٹون سین تیار کریں</button>
+</div>
+<div class="card">
+<h2>🎥 آپ کے کارٹون سین</h2>
+<div id="output">ابھی کوئی سین تیار نہیں ہوا۔</div>
+<button onclick="downloadStory()">📥 اسٹوری بورڈ ڈاؤن لوڈ کریں</button>
+</div>
+<div class="card">
+<h3>📱 پلیٹ فارم</h3>
+<p>✓ TikTok</p>
+<p>✓ YouTube Shorts</p>
+<p>✓ YouTube Videos</p>
+<p class="small">اصل AI ویڈیو جنریشن اگلے مرحلے میں شامل ہوگی۔</p>
+</div>
+</div>
+<script>
+let scenes=[];
+function makeScenes(){
+let story=document.getElementById("story").value.trim();
+let style=document.getElementById("style").value;
+if(!story){alert("پہلے کہانی لکھیں!");return;}
+scenes=story.split(/[۔.!?\n]+/).map(s=>s.trim()).filter(s=>s);
+let output=document.getElementById("output");
+output.innerHTML="";
+scenes.forEach((s,i)=>{
+let box=document.createElement("div");
+box.className="scene";
+let h=document.createElement("h3");
+h.textContent="🎬 سین "+(i+1);
+let p=document.createElement("p");
+p.textContent=s;
+let detail=document.createElement("p");
+detail.className="small";
+detail.textContent="کارٹون اسٹائل: "+style;
+box.append(h,p,detail);
+output.appendChild(box);
+});
+alert(scenes.length+" سین تیار ہوگئے!");
+}
+function downloadStory(){
+if(!scenes.length){alert("پہلے سین تیار کریں!");return;}
+let title=document.getElementById("videoTitle").value||"My Cartoon";
+let content=title+"\n\n"+scenes.map((s,i)=>"سین "+(i+1)+"\n"+s).join("\n\n");
+let blob=new Blob(["\ufeff"+content],{type:"text/plain;charset=utf-8"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download="cartoon-story.txt";a.click();
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
