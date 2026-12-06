@@ -1,96 +1,23 @@
-
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Cartoon Studio</title>
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Cartoon Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101426;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:linear-gradient(135deg,#682cff,#ed3cba)}
-.container{max-width:650px;margin:auto;padding:16px}
-.card{background:#202943;padding:18px;border-radius:15px;margin-bottom:17px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#111a30;color:white;border:1px solid #536080;border-radius:9px;font-size:16px}
-textarea{min-height:150px}
-button{width:100%;padding:15px;margin-top:12px;border:0;border-radius:10px;background:linear-gradient(90deg,#713bff,#e33bb9);color:white;font-size:17px;font-weight:bold}
-.scene{background:#111a30;padding:13px;margin-top:12px;border-radius:10px;line-height:1.8}
-.small{color:#b7c4df;font-size:13px}
-</style>
-</head>
-<body>
-<header>
-<h1>🎬 AI Cartoon Studio</h1>
-<p>اپنی اردو کہانی سے کارٹون بنائیں</p>
-</header>
-<div class="container">
-<div class="card">
-<h2>✨ نئی کارٹون ویڈیو</h2>
-<label>ویڈیو کا نام</label>
-<input id="videoTitle" placeholder="مثلاً گولڈن شیرو">
-<label>اپنی کہانی لکھیں</label>
-<textarea id="story" placeholder="یہاں اردو کہانی لکھیں..."></textarea>
-<label>کارٹون اسٹائل</label>
-<select id="style">
-<option>3D Cartoon</option>
-<option>Anime Cartoon</option>
-<option>Kids Cartoon</option>
-<option>Funny Cartoon</option>
-</select>
-<label>ویڈیو فارمیٹ</label>
-<select id="format">
-<option>9:16 TikTok / Shorts</option>
-<option>16:9 YouTube</option>
-</select>
-<button onclick="makeScenes()">🎨 کارٹون سین تیار کریں</button>
-</div>
-<div class="card">
-<h2>🎥 آپ کے کارٹون سین</h2>
-<div id="output">ابھی کوئی سین تیار نہیں ہوا۔</div>
-<button onclick="downloadStory()">📥 اسٹوری بورڈ ڈاؤن لوڈ کریں</button>
-</div>
-<div class="card">
-<h3>📱 پلیٹ فارم</h3>
-<p>✓ TikTok</p>
-<p>✓ YouTube Shorts</p>
-<p>✓ YouTube Videos</p>
-<p class="small">اصل AI ویڈیو جنریشن اگلے مرحلے میں شامل ہوگی۔</p>
-</div>
-</div>
-<script>
-let scenes=[];
-function makeScenes(){
-let story=document.getElementById("story").value.trim();
-let style=document.getElementById("style").value;
-if(!story){alert("پہلے کہانی لکھیں!");return;}
-scenes=story.split(/[۔.!?\n]+/).map(s=>s.trim()).filter(s=>s);
-let output=document.getElementById("output");
-output.innerHTML="";
-scenes.forEach((s,i)=>{
-let box=document.createElement("div");
-box.className="scene";
-let h=document.createElement("h3");
-h.textContent="🎬 سین "+(i+1);
-let p=document.createElement("p");
-p.textContent=s;
-let detail=document.createElement("p");
-detail.className="small";
-detail.textContent="کارٹون اسٹائل: "+style;
-box.append(h,p,detail);
-output.appendChild(box);
-});
-alert(scenes.length+" سین تیار ہوگئے!");
-}
-function downloadStory(){
-if(!scenes.length){alert("پہلے سین تیار کریں!");return;}
-let title=document.getElementById("videoTitle").value||"My Cartoon";
-let content=title+"\n\n"+scenes.map((s,i)=>"سین "+(i+1)+"\n"+s).join("\n\n");
-let blob=new Blob(["\ufeff"+content],{type:"text/plain;charset=utf-8"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;a.download="cartoon-story.txt";a.click();
-URL.revokeObjectURL(url);
-}
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#0d1422;color:#f4f7fb;font-family:Arial,sans-serif;line-height:1.7}header{padding:22px 16px;background:linear-gradient(130deg,#172b4d,#4c1d95);text-align:center}h1{margin:0;font-size:26px}main{max-width:850px;margin:auto;padding:16px}.card{background:#172235;border:1px solid #2a3b55;border-radius:16px;padding:16px;margin:14px 0}label{display:block;margin:10px 0 5px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #465875;background:#0e192a;color:white;font-size:16px}textarea{min-height:130px}button{border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0 0;background:#7c3aed;color:white;font-size:15px;font-weight:bold}.secondary{background:#334155}.green{background:#047857}.muted{color:#b7c4d8;font-size:13px}.scene{padding:12px;margin:10px 0;background:#0e192a;border:1px solid #334155;border-radius:12px}.scene h3{margin:0;color:#c4b5fd}.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:130px}
+</style></head><body><header><h1>🎬 فری AI اردو کارٹون اسٹوڈیو</h1><p>کہانی سے سین، مکالمے اور ویڈیو پلان تیار کریں</p></header><main>
+<section class="card"><h2>1۔ اپنی کہانی لکھیں</h2><label>ویڈیو کا نام</label><input id="title" placeholder="مثلاً گولڈن شیرو"><label>اردو کہانی</label><textarea id="story" placeholder="یہاں اپنی مکمل کہانی لکھیں..."></textarea>
+<div class="row"><div><label>کارٹون اسٹائل</label><select id="style"><option>3D بچوں کا کارٹون</option><option>2D اینیمیٹڈ کارٹون</option><option>Anime کارٹون</option></select></div><div><label>ویڈیو فارمیٹ</label><select id="format"><option value="9:16">TikTok / Shorts (9:16)</option><option value="16:9">YouTube (16:9)</option></select></div></div>
+<button onclick="makeScenes()">کارٹون سین تیار کریں</button><button class="secondary" onclick="downloadText()">اسکرپٹ ڈاؤن لوڈ کریں</button></section>
+<section class="card"><h2>2۔ تیار شدہ سین</h2><p class="muted">کہانی کو سینز میں تقسیم کرکے تصویر کے لیے پرامپٹس تیار کریں۔</p><div id="scenes">ابھی کوئی سین تیار نہیں ہوا۔</div></section>
+<section class="card"><h2>3۔ اردو آواز</h2><textarea id="voiceText" placeholder="یہاں مکالمہ لکھیں..."></textarea><button class="green" onclick="speak()">آواز سنیں</button><button class="secondary" onclick="stopSpeak()">آواز بند کریں</button><p class="muted">اردو آواز فون میں دستیاب Text-to-Speech پر منحصر ہے۔</p></section>
+<section class="card"><h2>4۔ AI فیچرز کی حالت</h2><p class="muted">یہ پہلا APK ورژن آف لائن اسٹوری بورڈ اور دستیاب فون TTS فراہم کرتا ہے۔ AI تصاویر، ویڈیو رینڈرنگ اور خودکار AI مکالموں کے لیے محفوظ بیک اینڈ اور AI سروس کنکشن اگلے مرحلے میں شامل کرنا ہوگا۔</p></section>
+</main><script>
+let latest='',prompts=[];
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function makeScenes(){let story=document.getElementById('story').value.trim();if(!story){alert('پہلے کہانی لکھیں');return}
+let style=document.getElementById('style').value,ratio=document.getElementById('format').value,title=document.getElementById('title').value||'میرا کارٹون';
+let parts=story.split(/[۔.!?؟\n]+/).map(x=>x.trim()).filter(Boolean);prompts=parts.map(x=>`${style}، ${ratio} ویڈیو، کرداروں کی شکل ہر سین میں ایک جیسی رہے۔ منظر: ${x}`);
+document.getElementById('scenes').innerHTML=parts.map((x,i)=>`<article class="scene"><h3>سین ${i+1}</h3><p><b>منظر / مکالمہ:</b> ${esc(x)}</p><p><b>تصویر کا پرامپٹ:</b> ${esc(prompts[i])}</p><button class="secondary" onclick="copyPrompt(${i})">پرامپٹ کاپی کریں</button></article>`).join('');
+latest=title+'\nفارمیٹ: '+ratio+'\n\n'+parts.map((x,i)=>'سین '+(i+1)+'\n'+x+'\nتصویر کا پرامپٹ: '+prompts[i]).join('\n\n');}
+function copyPrompt(i){if(navigator.clipboard)navigator.clipboard.writeText(prompts[i]).then(()=>alert('کاپی ہوگیا'));else alert(prompts[i]);}
+function downloadText(){if(!latest){makeScenes();if(!latest)return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([latest],{type:'text/plain;charset=utf-8'}));a.download='cartoon-storyboard.txt';a.click();}
+function speak(){let t=document.getElementById('voiceText').value.trim();if(!t)return alert('پہلے مکالمہ لکھیں');if(window.Android){Android.speak(t);return}if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(t);u.lang='ur-PK';speechSynthesis.speak(u)}else alert('آواز دستیاب نہیں')}
+function stopSpeak(){if(window.Android)Android.stopSpeak();if('speechSynthesis'in window)speechSynthesis.cancel()}
+</script></body></html>
